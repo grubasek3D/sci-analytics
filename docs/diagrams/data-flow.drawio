@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="data-flow" id="data-flow">
+    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1240" pageHeight="678" math="0" shadow="0" background="#0F172A">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tag" value="sci-analytics / threat model / data flow from raw data to a published aggregate" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontColor=#14B8A6;fontFamily=Helvetica;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="452" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="records" value="RECORD-LEVEL: closed to the assistant" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#16243D;strokeColor=#B87333;strokeWidth=1.5;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=11;fontColor=#B87333;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="10" y="130" width="690" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c101" value="AGGREGATES: open to the assistant" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#16243D;strokeColor=#14B8A6;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=11;fontColor=#14B8A6;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="885" y="130" width="345" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="s0" value="&lt;b&gt;Raw dumps&lt;/b&gt;&lt;br&gt;in the vault" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#B87333;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="170" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="&lt;b&gt;Raw database&lt;/b&gt;&lt;br&gt;dumps loaded 1:1" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#B87333;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="195" y="170" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="&lt;b&gt;Analytic database&lt;/b&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#B87333;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="170" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="&lt;b&gt;Analysis step&lt;/b&gt;&lt;br&gt;runner process" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#B87333;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="545" y="170" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="&lt;b&gt;Gate&lt;/b&gt;&lt;br&gt;B2" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#14B8A6;strokeColor=#14B8A6;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="720" y="170" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="&lt;b&gt;Results directory&lt;/b&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#123B4A;strokeColor=#14B8A6;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="895" y="170" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" value="&lt;b&gt;Report or article&lt;/b&gt;&lt;br&gt;published aggregate" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#123B4A;strokeColor=#14B8A6;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="170" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="inter" value="&lt;b&gt;Intermediate files&lt;/b&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#B87333;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="262" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="&lt;b&gt;Assistant access is denied here&lt;/b&gt;&lt;br&gt;Permission rules: closed paths, file types, programs&lt;br&gt;Hook: shell command names a closed program or path&lt;br&gt;Sandbox: listed paths and record file types unreadable&lt;br&gt;Denial probe: tests rules and hook in new sessions" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#B87333;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;dashed=1;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="390" width="380" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="&lt;b&gt;Before a step runs on records&lt;/b&gt;&lt;br&gt;Sentinel flags names on its list: print,&lt;br&gt;logging, file writes, subprocess,&lt;br&gt;its own gate, a Gate subclass,&lt;br&gt;setting an attribute named like a&lt;br&gt;Gate member or gate module name&lt;br&gt;User reviews the code&lt;br&gt;The engine forces neither" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#B87333;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;dashed=1;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="390" width="270" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="&lt;b&gt;Gate refuses or masks&lt;/b&gt;&lt;br&gt;Refuses: listed identifier names (also&lt;br&gt;scan id_fields), repeated dimension&lt;br&gt;combinations, too many dimensions or&lt;br&gt;rows, full dates in labels, a write&lt;br&gt;a link leads out&lt;br&gt;Masks: counts from 1 to min_n - 1&lt;br&gt;Labels of masked rows stay,&lt;br&gt;unless named in mask_labels" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#B87333;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;dashed=1;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="710" y="390" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" value="&lt;b&gt;Outside the engine&lt;/b&gt;&lt;br&gt;User and data owner decide what&lt;br&gt;is published&lt;br&gt;Pre-send scan: not in this&lt;br&gt;repository" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#B87333;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;dashed=1;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="980" y="390" width="240" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c102" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#14B8A6;strokeWidth=2;fillColor=#14B8A6;endArrow=block;endFill=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="s0" target="s1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c103" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#14B8A6;strokeWidth=2;fillColor=#14B8A6;endArrow=block;endFill=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c104" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#14B8A6;strokeWidth=2;fillColor=#14B8A6;endArrow=block;endFill=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c105" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#14B8A6;strokeWidth=2;fillColor=#14B8A6;endArrow=block;endFill=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c106" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#14B8A6;strokeWidth=2;fillColor=#14B8A6;endArrow=block;endFill=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="s4" target="s5">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c107" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#14B8A6;strokeWidth=2;fillColor=#14B8A6;endArrow=block;endFill=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="s5" target="s6">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c108" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#14B8A6;strokeWidth=2;fillColor=#14B8A6;endArrow=block;endFill=1;exitX=0.1667;exitY=1.0000;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="s3" target="inter">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="570" y="285" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c109" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B87333;strokeWidth=2;fillColor=#B87333;dashed=1;endArrow=block;endFill=1;exitX=0.8667;exitY=0.0000;exitDx=0;exitDy=0;" edge="1" parent="1" source="s3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="652" y="91" as="targetPoint" />
+            <Array as="points"><mxPoint x="675" y="91" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c110" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B87333;strokeWidth=2;fillColor=#B87333;dashed=1;endArrow=none;exitX=0.2899;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="records" target="r1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c111" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B87333;strokeWidth=2;fillColor=#B87333;dashed=1;endArrow=none;exitX=0.7000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.8519;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="s3" target="r2">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c112" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B87333;strokeWidth=2;fillColor=#B87333;dashed=1;endArrow=none;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.3400;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="s4" target="r3">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c113" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B87333;strokeWidth=2;fillColor=#B87333;dashed=1;endArrow=none;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.6875;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="s6" target="r4">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c114" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#123B4A;strokeWidth=2;fillColor=#123B4A;endArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="600" as="sourcePoint" />
+            <mxPoint x="1200" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c115" value="User: opens the vault, starts the database" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="148" y="82" width="245" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c116" value="Runner: loading steps" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontColor=#A9A395;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="204" y="99" width="133" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c117" value="Assistant: writes and starts the step" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="437" y="82" width="216" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c118" value="Runner: executes it" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontColor=#A9A395;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="485" y="99" width="121" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c119" value="exception text and" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontColor=#B87333;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="681" y="65" width="115" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c120" value="output of a step" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontColor=#B87333;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="681" y="82" width="99" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c121" value="with run_step: types and places only" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontColor=#A9A395;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="681" y="99" width="217" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c122" value="Assistant: reads results" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="898" y="82" width="145" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c123" value="and drafts text" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontColor=#A9A395;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="924" y="99" width="93" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c124" value="User: publishes" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1096" y="82" width="99" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c125" value="Solid teal: data flow. Dashed bronze: record-level zone, places where a layer can deny or refuse, and a path past the gate." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontColor=#A9A395;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="34" y="610" width="690" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c126" value="The gate is the intended writer of the results directory." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontColor=#A9A395;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="34" y="628" width="316" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c127" value="The assistant's file tools and sandboxed commands may not write there; the runner and other processes can (THREAT_MODEL.md, section 6)." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontColor=#A9A395;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="34" y="646" width="811" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

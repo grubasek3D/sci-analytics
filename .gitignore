@@ -1,0 +1,13 @@
+# Environment and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Results stay out of git; the directory itself is kept.
+out/*
+!out/.gitkeep
+
+# Values of one machine
+deployment.local.toml

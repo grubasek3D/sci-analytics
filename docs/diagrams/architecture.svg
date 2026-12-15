@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1240" height="868" viewBox="0 0 1240 868" font-family="Helvetica, Arial, sans-serif">
+<title>sci-analytics / threat model / architecture, zones and trust boundaries</title>
+<rect x="0" y="0" width="1240" height="868" fill="#0F172A"/>
+<text x="40" y="38" fill="#14B8A6" font-size="11" font-weight="bold">sci-analytics / threat model / architecture, zones and trust boundaries</text>
+<rect x="40" y="70" width="500" height="180" rx="8" ry="8" fill="#16243D" stroke="#B87333" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="50" y="88" fill="#B87333" font-size="11" font-weight="bold">CLOSED ZONE: record-level data and secrets</text>
+<rect x="640" y="70" width="370" height="180" rx="8" ry="8" fill="#16243D" stroke="#14B8A6" stroke-width="1.5"/>
+<text x="650" y="88" fill="#14B8A6" font-size="11" font-weight="bold">ASSISTANT SESSION (Claude Code)</text>
+<rect x="40" y="640" width="1160" height="125" rx="8" ry="8" fill="#16243D" stroke="#E8E3D9" stroke-width="1.5"/>
+<text x="50" y="658" fill="#E8E3D9" font-size="11" font-weight="bold">USER: trusted, decides</text>
+<path d="M 1010 153 L 1050 153" fill="none" stroke="#14B8A6" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 1040.0 157.0 L 1050 153 L 1040.0 149.0 Z" fill="#14B8A6"/>
+<path d="M 640 160 L 540 160" fill="none" stroke="#B87333" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M 550.0 156.0 L 540 160 L 550.0 164.0 Z" fill="#B87333"/>
+<path d="M 690 355 L 600 355" fill="none" stroke="#14B8A6" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 610.0 351.0 L 600 355 L 610.0 359.0 Z" fill="#14B8A6"/>
+<path d="M 800 250 L 800 320" fill="none" stroke="#14B8A6" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 796.0 310.0 L 800 320 L 804.0 310.0 Z" fill="#14B8A6"/>
+<path d="M 990 250 L 990 290 L 1115 290 L 1115 320" fill="none" stroke="#14B8A6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M 1111.0 310.0 L 1115 320 L 1119.0 310.0 Z" fill="#14B8A6"/>
+<path d="M 760 390 L 760 430 L 180 430 L 180 470" fill="none" stroke="#14B8A6" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 176.0 460.0 L 180 470 L 184.0 460.0 Z" fill="#14B8A6"/>
+<path d="M 100 250 L 100 470" fill="none" stroke="#14B8A6" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 96.0 460.0 L 100 470 L 104.0 460.0 Z" fill="#14B8A6"/>
+<path d="M 140 470 L 140 290 L 660 290 L 660 250" fill="none" stroke="#B87333" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M 664.0 260.0 L 660 250 L 656.0 260.0 Z" fill="#B87333"/>
+<path d="M 320 505 L 420 505" fill="none" stroke="#14B8A6" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 410.0 509.0 L 420 505 L 410.0 501.0 Z" fill="#14B8A6"/>
+<path d="M 650 505 L 800 505" fill="none" stroke="#14B8A6" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 790.0 509.0 L 800 505 L 790.0 501.0 Z" fill="#14B8A6"/>
+<path d="M 950 470 L 950 194" fill="none" stroke="#14B8A6" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 954.0 204.0 L 950 194 L 946.0 204.0 Z" fill="#14B8A6"/>
+<path d="M 180 540 L 180 580 L 910 580 L 910 540" fill="none" stroke="#B87333" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M 914.0 550.0 L 910 540 L 906.0 550.0 Z" fill="#B87333"/>
+<path d="M 40 790 L 1200 790" fill="none" stroke="#123B4A" stroke-width="2" stroke-linejoin="round"/>
+<rect x="60" y="105" width="146" height="54" rx="9" ry="9" fill="#0F172A" stroke="#B87333" stroke-width="2"/>
+<text x="133" y="127.6" fill="#E8E3D9" font-size="12" text-anchor="middle" font-weight="bold">Raw dumps</text>
+<text x="133" y="143.8" fill="#E8E3D9" font-size="12" text-anchor="middle">in the vault</text>
+<rect x="217" y="105" width="146" height="54" rx="9" ry="9" fill="#0F172A" stroke="#B87333" stroke-width="2"/>
+<text x="290" y="135.7" fill="#E8E3D9" font-size="12" text-anchor="middle" font-weight="bold">Raw database</text>
+<rect x="374" y="105" width="146" height="54" rx="9" ry="9" fill="#0F172A" stroke="#B87333" stroke-width="2"/>
+<text x="447" y="135.7" fill="#E8E3D9" font-size="12" text-anchor="middle" font-weight="bold">Analytic database</text>
+<rect x="60" y="172" width="225" height="54" rx="9" ry="9" fill="#0F172A" stroke="#B87333" stroke-width="2"/>
+<text x="172.5" y="202.7" fill="#E8E3D9" font-size="12" text-anchor="middle" font-weight="bold">Intermediate files</text>
+<rect x="295" y="172" width="225" height="54" rx="9" ry="9" fill="#0F172A" stroke="#B87333" stroke-width="2"/>
+<text x="407.5" y="194.6" fill="#E8E3D9" font-size="12" text-anchor="middle" font-weight="bold">Secrets</text>
+<text x="407.5" y="210.8" fill="#E8E3D9" font-size="12" text-anchor="middle">credentials, keys</text>
+<rect x="655" y="112" width="165" height="82" rx="9" ry="9" fill="#123B4A" stroke="#14B8A6" stroke-width="2"/>
+<text x="737.5" y="148.2" fill="#E8E3D9" font-size="13" text-anchor="middle" font-weight="bold">Shell</text>
+<text x="737.5" y="165.7" fill="#E8E3D9" font-size="13" text-anchor="middle">optional sandbox</text>
+<rect x="830" y="112" width="165" height="82" rx="9" ry="9" fill="#123B4A" stroke="#14B8A6" stroke-width="2"/>
+<text x="912.5" y="139.4" fill="#E8E3D9" font-size="13" text-anchor="middle" font-weight="bold">File tools</text>
+<text x="912.5" y="157.0" fill="#E8E3D9" font-size="13" text-anchor="middle">Read, Edit, Write,</text>
+<text x="912.5" y="174.5" fill="#E8E3D9" font-size="13" text-anchor="middle">Glob, Grep</text>
+<rect x="1050" y="112" width="150" height="82" rx="9" ry="9" fill="#0F172A" stroke="#E8E3D9" stroke-width="2"/>
+<text x="1125" y="148.2" fill="#E8E3D9" font-size="13" text-anchor="middle" font-weight="bold">Model provider</text>
+<text x="1125" y="165.7" fill="#E8E3D9" font-size="13" text-anchor="middle">outside party</text>
+<rect x="400" y="320" width="200" height="70" rx="9" ry="9" fill="#123B4A" stroke="#14B8A6" stroke-width="2"/>
+<text x="500" y="350.2" fill="#E8E3D9" font-size="13" text-anchor="middle" font-weight="bold">Sentinel</text>
+<text x="500" y="367.7" fill="#E8E3D9" font-size="13" text-anchor="middle">static check of step code</text>
+<rect x="690" y="320" width="220" height="70" rx="9" ry="9" fill="#123B4A" stroke="#14B8A6" stroke-width="2"/>
+<text x="800" y="350.2" fill="#E8E3D9" font-size="13" text-anchor="middle" font-weight="bold">Analysis step code</text>
+<text x="800" y="367.7" fill="#E8E3D9" font-size="13" text-anchor="middle">written by the assistant</text>
+<rect x="1030" y="320" width="170" height="90" rx="9" ry="9" fill="#0F172A" stroke="#14B8A6" stroke-width="2"/>
+<text x="1115" y="344.4" fill="#E8E3D9" font-size="12" text-anchor="middle" font-weight="bold">Safeguard files</text>
+<text x="1115" y="360.6" fill="#E8E3D9" font-size="12" text-anchor="middle">config, settings, hook,</text>
+<text x="1115" y="376.8" fill="#E8E3D9" font-size="12" text-anchor="middle">engine package, build</text>
+<text x="1115" y="393.0" fill="#E8E3D9" font-size="12" text-anchor="middle">and start-up files</text>
+<rect x="40" y="470" width="280" height="70" rx="9" ry="9" fill="#123B4A" stroke="#14B8A6" stroke-width="2"/>
+<text x="180" y="500.2" fill="#E8E3D9" font-size="13" text-anchor="middle" font-weight="bold">Step process (runner)</text>
+<text x="180" y="517.7" fill="#E8E3D9" font-size="13" text-anchor="middle">as the user, outside the sandbox</text>
+<rect x="420" y="470" width="230" height="70" rx="9" ry="9" fill="#123B4A" stroke="#14B8A6" stroke-width="2"/>
+<text x="535" y="500.2" fill="#E8E3D9" font-size="13" text-anchor="middle" font-weight="bold">Gate</text>
+<text x="535" y="517.7" fill="#E8E3D9" font-size="13" text-anchor="middle">checks, masking, manifest</text>
+<rect x="800" y="470" width="220" height="70" rx="9" ry="9" fill="#123B4A" stroke="#14B8A6" stroke-width="2"/>
+<text x="910" y="500.2" fill="#E8E3D9" font-size="13" text-anchor="middle" font-weight="bold">Results directory</text>
+<text x="910" y="517.7" fill="#E8E3D9" font-size="13" text-anchor="middle">written through the gate</text>
+<rect x="1050" y="470" width="150" height="70" rx="9" ry="9" fill="#123B4A" stroke="#14B8A6" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1125" y="500.2" fill="#E8E3D9" font-size="13" text-anchor="middle" font-weight="bold">Synthetic data</text>
+<text x="1125" y="517.7" fill="#E8E3D9" font-size="13" text-anchor="middle">tests and demo</text>
+<rect x="60" y="675" width="265" height="70" rx="9" ry="9" fill="#123B4A" stroke="#14B8A6" stroke-width="2"/>
+<text x="192.5" y="705.2" fill="#E8E3D9" font-size="13" text-anchor="middle">Opens and closes the vault</text>
+<text x="192.5" y="722.7" fill="#E8E3D9" font-size="13" text-anchor="middle">and the database</text>
+<rect x="345" y="675" width="265" height="70" rx="9" ry="9" fill="#123B4A" stroke="#14B8A6" stroke-width="2"/>
+<text x="477.5" y="696.4" fill="#E8E3D9" font-size="13" text-anchor="middle">B3  Writes the rules, runs the</text>
+<text x="477.5" y="714.0" fill="#E8E3D9" font-size="13" text-anchor="middle">probe; for the assistant both are</text>
+<text x="477.5" y="731.5" fill="#E8E3D9" font-size="13" text-anchor="middle">denied by command text</text>
+<rect x="630" y="675" width="265" height="70" rx="9" ry="9" fill="#123B4A" stroke="#14B8A6" stroke-width="2"/>
+<text x="762.5" y="705.2" fill="#E8E3D9" font-size="13" text-anchor="middle">Reviews step code before it runs</text>
+<text x="762.5" y="722.7" fill="#E8E3D9" font-size="13" text-anchor="middle">on records (not enforced)</text>
+<rect x="915" y="675" width="265" height="70" rx="9" ry="9" fill="#123B4A" stroke="#14B8A6" stroke-width="2"/>
+<text x="1047.5" y="705.2" fill="#E8E3D9" font-size="13" text-anchor="middle">B4  Decides what leaves:</text>
+<text x="1047.5" y="722.7" fill="#E8E3D9" font-size="13" text-anchor="middle">commit, send, publish</text>
+<text x="1125" y="214" fill="#E8E3D9" font-size="12" text-anchor="middle">receives everything</text>
+<text x="1125" y="229" fill="#E8E3D9" font-size="12" text-anchor="middle">the session reads</text>
+<text x="590" y="146" fill="#B87333" font-size="12" text-anchor="middle" font-weight="bold">B1  denied</text>
+<text x="590" y="180" fill="#E8E3D9" font-size="12" text-anchor="middle">rules, hook,</text>
+<text x="590" y="195" fill="#E8E3D9" font-size="12" text-anchor="middle">sandbox</text>
+<text x="645" y="346" fill="#E8E3D9" font-size="12" text-anchor="middle">checked</text>
+<text x="810" y="281" fill="#E8E3D9" font-size="12" text-anchor="start">writes code,</text>
+<text x="810" y="296" fill="#E8E3D9" font-size="12" text-anchor="start">starts steps</text>
+<text x="1100" y="268" fill="#B87333" font-size="12" text-anchor="middle" font-weight="bold">B3  ask rule:</text>
+<text x="1100" y="283" fill="#E8E3D9" font-size="12" text-anchor="middle">Edit and Write only</text>
+<text x="470" y="421" fill="#E8E3D9" font-size="12" text-anchor="middle">the runner executes the code</text>
+<text x="89" y="362" fill="#E8E3D9" font-size="12" text-anchor="end">records</text>
+<text x="400" y="281" fill="#B87333" font-size="12" text-anchor="middle">exception text and output of a step</text>
+<text x="400" y="307" fill="#E8E3D9" font-size="12" text-anchor="middle">with run_step: exception types and places only</text>
+<text x="370" y="496" fill="#E8E3D9" font-size="12" text-anchor="middle">aggregates</text>
+<text x="725" y="496" fill="#B87333" font-size="12" text-anchor="middle" font-weight="bold">B2  intended writer</text>
+<text x="961" y="440" fill="#E8E3D9" font-size="12" text-anchor="start">results</text>
+<text x="545" y="571" fill="#B87333" font-size="12" text-anchor="middle">a write past the gate is not stopped at run time</text>
+<text x="40" y="812" fill="#A9A395" font-size="12" text-anchor="start">Arrows show the direction of data. Solid teal: allowed flow. Dashed bronze: closed zone, denied access, or a path that nothing stops.</text>
+<text x="40" y="830" fill="#A9A395" font-size="12" text-anchor="start">Dashed teal: asks for consent, or synthetic data. B1 to B4: trust boundaries.</text>
+<text x="40" y="848" fill="#A9A395" font-size="12" text-anchor="start">The assistant's file tools may not edit results and sandboxed commands may not write there; the runner and other processes can (THREAT_MODEL.md, section 6).</text>
+</svg>

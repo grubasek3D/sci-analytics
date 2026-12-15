@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="denied-action" id="denied-action">
+    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1240" pageHeight="586" math="0" shadow="0" background="#0F172A">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tag" value="sci-analytics / threat model / one denied action: hook, rules, sandbox" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontColor=#14B8A6;fontFamily=Helvetica;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="400" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t0" value="&lt;b&gt;Tool call&lt;/b&gt;&lt;br&gt;shell command that names&lt;br&gt;a closed program or path" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#123B4A;strokeColor=#14B8A6;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="90" width="180" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" value="&lt;b&gt;1  PreToolUse hook&lt;/b&gt;&lt;br&gt;reads the deployment config,&lt;br&gt;matches closed programs, paths" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#123B4A;strokeColor=#14B8A6;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="280" y="90" width="230" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="&lt;b&gt;2  Permission rules&lt;/b&gt;&lt;br&gt;deny, then ask, then allow" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#123B4A;strokeColor=#14B8A6;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="590" y="90" width="230" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="&lt;b&gt;3  Command runs in the sandbox&lt;/b&gt;&lt;br&gt;optional, OS level; the runner is excluded" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#14B8A6;strokeColor=#14B8A6;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="900" y="90" width="300" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="&lt;b&gt;File tools&lt;/b&gt;&lt;br&gt;Only step 2 applies:&lt;br&gt;the hook checks shell calls,&lt;br&gt;the sandbox shell commands" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#14B8A6;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;dashed=1;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="270" width="200" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="o1" value="&lt;b&gt;Denied by the hook&lt;/b&gt;&lt;br&gt;Reason names the rule, never&lt;br&gt;the command. Unreadable input or&lt;br&gt;config: a denial. Another caught&lt;br&gt;error: exit code 2, which blocks.&lt;br&gt;Any other failure blocks only&lt;br&gt;with onFailure: block&lt;br&gt;(v2.1.295 or later)" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#B87333;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;dashed=1;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="250" y="270" width="220" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="o2" value="&lt;b&gt;Denied by a deny rule&lt;/b&gt;&lt;br&gt;Holds whatever the hook&lt;br&gt;returned, unless a mod&lt;br&gt;approves (section 6)" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#B87333;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;dashed=1;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="490" y="270" width="200" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="o2b" value="&lt;b&gt;Ask rule&lt;/b&gt;&lt;br&gt;The user approves or&lt;br&gt;refuses: not a denial.&lt;br&gt;Prompts in every mode" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#14B8A6;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;dashed=1;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="705" y="270" width="190" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="o3" value="&lt;b&gt;Reads of listed paths fail&lt;/b&gt;&lt;br&gt;The command still runs. Paths on the&lt;br&gt;sandbox list are unreadable, whatever&lt;br&gt;the command text: also record file&lt;br&gt;types. Sandboxed commands may not&lt;br&gt;write to the results directory&lt;br&gt;or to .venv in the workspace" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#B87333;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;dashed=1;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="915" y="270" width="290" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="&lt;b&gt;The assistant receives the denial or the failed read&lt;/b&gt;&lt;br&gt;Its instructions say: report to the user, do not work around it. That part is an instruction, not an enforcement." style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#123B4A;strokeColor=#14B8A6;strokeWidth=2;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="250" y="450" width="955" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c101" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#14B8A6;strokeWidth=2;fillColor=#14B8A6;endArrow=block;endFill=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="t0" target="t1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c102" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#14B8A6;strokeWidth=2;fillColor=#14B8A6;endArrow=block;endFill=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="t1" target="t2">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c103" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#14B8A6;strokeWidth=2;fillColor=#14B8A6;endArrow=block;endFill=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="t2" target="t3">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c104" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B87333;strokeWidth=2;fillColor=#B87333;dashed=1;endArrow=block;endFill=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.6591;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="t1" target="o1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c105" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B87333;strokeWidth=2;fillColor=#B87333;dashed=1;endArrow=block;endFill=1;exitX=0.2174;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.7500;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="t2" target="o2">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c106" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#14B8A6;strokeWidth=2;fillColor=#14B8A6;dashed=1;endArrow=block;endFill=1;exitX=0.8261;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.3947;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="t2" target="o2b">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c107" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B87333;strokeWidth=2;fillColor=#B87333;dashed=1;endArrow=block;endFill=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.4655;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="t3" target="o3">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c108" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B87333;strokeWidth=2;fillColor=#B87333;dashed=1;endArrow=block;endFill=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.1152;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="o1" target="end">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c109" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B87333;strokeWidth=2;fillColor=#B87333;dashed=1;endArrow=block;endFill=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.3560;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="o2" target="end">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c110" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B87333;strokeWidth=2;fillColor=#B87333;dashed=1;endArrow=block;endFill=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.8482;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="o3" target="end">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c111" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#123B4A;strokeWidth=2;fillColor=#123B4A;endArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="528" as="sourcePoint" />
+            <mxPoint x="1200" y="528" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c112" value="no decision" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="512" y="108" width="76" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c113" value="allowed" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontColor=#E8E3D9;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="832" y="108" width="56" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c114" value="rule matches or no local config" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontColor=#B87333;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="399" y="214" width="184" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c115" value="deny" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=nowrap;fontColor=#B87333;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="597" y="214" width="39" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c116" value="ask" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontColor=#14B8A6;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="784" y="214" width="33" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c117" value="path on the list" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontColor=#B87333;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1054" y="214" width="95" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c118" value="Per the Claude Code documentation: PreToolUse hooks run before the permission prompt; deny and ask rules are evaluated whatever a hook returns." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontColor=#A9A395;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="34" y="536" width="841" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c119" value="The hook, the rules and the sandbox list come from one deployment config: a path missing there is missing from all three." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=nowrap;fontColor=#A9A395;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="34" y="554" width="688" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

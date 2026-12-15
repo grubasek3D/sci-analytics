@@ -1,0 +1,83 @@
+# Deployment config: values that do not depend on the machine. Copy to deployment.toml (in git).
+# Values of one machine (vault, absolute paths) live in deployment.local.toml, outside git;
+# template: deployment.local.example.toml. Key reference: sci_analytics/deployment.py.
+
+[databases]
+# Raw and analytic database.
+raw = "example_raw"
+analytic = "example_analytic"
+
+[compose]
+# Project, service and container name of the database in compose.yaml.
+project = "example"
+service = "db"
+container = "example-db"
+
+[workspace]
+# Directories relative to the workspace. results: the only place the assistant reads;
+# intermediate: intermediate files, closed to the assistant.
+# env_prefix: prefix of environment variable and credential entry names.
+results = "out"
+intermediate = "intermediate"
+env_prefix = "EXAMPLE"
+
+[masking]
+# Cells with a count below min_n are masked. 10 is the default floor: the loader rejects a lower
+# value unless allow_below_floor = true, and every run below the floor prints a warning.
+min_n = 10
+# allow_below_floor = true
+# The gate refuses a table label or a model term that holds a full date. Codes of your own that
+# look like dates go here, one column and one shape per entry, with N for each digit. In that
+# column, a full date whose whole run of digits and separators has that shape is a code; the same
+# shape in another column is still a date. Add an entry only once you know the column holds codes.
+# date_like_codes = [{ column = "procedure_code", shape = "NN.NN.NNNN" }]
+
+[closed]
+# Row-level file types and patterns closed to the assistant.
+file_patterns = ["*.xlsx", "*.xls", "*.parquet", "*.sql.gz", "dump_*.sql"]
+# Secret files: closed to read, edit, write and search.
+secret_files = [".env", "*.env"]
+# Programs denied in the assistant's shell: database clients, container tools and programs that
+# print a credential store entry.
+shell_programs = ["mysql", "mariadb", "psql", "docker", "podman", "keyring", "secret-tool"]
+
+[hook]
+# PreToolUse hook as the second line of defense (sci_analytics/hook.py).
+enabled = true
+# Subagent types whose call must name a model; "*" means every call.
+require_subagent_model = []
+# Without deployment.local.toml the hook denies every shell command: the vault and extra-path
+# rules come from that file. Only where no local config exists by design (CI, a copy without a
+# vault) declare it here. The key next to an existing local config is an error.
+# without_local_config = true
+
+[sandbox]
+# Shell sandbox of the agent; required = true stops the agent when the sandbox cannot start.
+# The generated settings keep Unix sockets closed (allowAllUnixSockets = false). The sandbox
+# blocks them with a seccomp filter. In one trial (Linux, Claude Code 2.1.346, native install) it
+# worked without an extra package; to check on your machine, run `grep Seccomp /proc/self/status`
+# in a sandboxed command (2 means a filter is on). Where the filter is missing, the Claude Code
+# documentation describes how to install it; without it a sandboxed command can reach a database
+# or the Docker daemon on a local socket.
+enabled = true
+required = false
+
+[rules]
+# Module the runner starts with `python -m`: it gets an allow rule and runs outside the sandbox.
+# The runner and allowed_modules get their allow rule only when the module lies in the workspace.
+# runner_module = "example_pipeline.run"
+allowed_modules = []
+# Claude Code's block on reads outside the working directories (v2.1.257 or later), off by default.
+# The file tools refuse reads outside the working directories in every mode. With the sandbox on,
+# sandboxed commands also lose read access to the home directory and other roots of user files.
+# While the block is on, allowRead entries and extra directories from repository settings do not
+# count: a tool installed in the home directory (for example Poetry) and any directory outside the
+# workspace need entries in user or managed settings (sandbox.filesystem.allowRead,
+# permissions.additionalDirectories) or /add-dir.
+# block_reads_outside_workspace = true
+
+# Column names that the gate treats as identifiers, added to id, id_* and *_id. A gate built with
+# Gate.from_deployment() refuses a table that carries one of them. The example is the field name of
+# a national identification number.
+# [scan]
+# id_fields = ["pesel"]

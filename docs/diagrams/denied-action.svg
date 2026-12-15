@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1240" height="586" viewBox="0 0 1240 586" font-family="Helvetica, Arial, sans-serif">
+<title>sci-analytics / threat model / one denied action: hook, rules, sandbox</title>
+<rect x="0" y="0" width="1240" height="586" fill="#0F172A"/>
+<text x="40" y="38" fill="#14B8A6" font-size="11" font-weight="bold">sci-analytics / threat model / one denied action: hook, rules, sandbox</text>
+<path d="M 210 132 L 280 132" fill="none" stroke="#14B8A6" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 270.0 136.0 L 280 132 L 270.0 128.0 Z" fill="#14B8A6"/>
+<path d="M 510 132 L 590 132" fill="none" stroke="#14B8A6" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 580.0 136.0 L 590 132 L 580.0 128.0 Z" fill="#14B8A6"/>
+<path d="M 820 132 L 900 132" fill="none" stroke="#14B8A6" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 890.0 136.0 L 900 132 L 890.0 128.0 Z" fill="#14B8A6"/>
+<path d="M 395 174 L 395 270" fill="none" stroke="#B87333" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M 391.0 260.0 L 395 270 L 399.0 260.0 Z" fill="#B87333"/>
+<path d="M 640 174 L 640 270" fill="none" stroke="#B87333" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M 636.0 260.0 L 640 270 L 644.0 260.0 Z" fill="#B87333"/>
+<path d="M 780 174 L 780 270" fill="none" stroke="#14B8A6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M 776.0 260.0 L 780 270 L 784.0 260.0 Z" fill="#14B8A6"/>
+<path d="M 1050 174 L 1050 270" fill="none" stroke="#B87333" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M 1046.0 260.0 L 1050 270 L 1054.0 260.0 Z" fill="#B87333"/>
+<path d="M 360 410 L 360 450" fill="none" stroke="#B87333" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M 356.0 440.0 L 360 450 L 364.0 440.0 Z" fill="#B87333"/>
+<path d="M 590 410 L 590 450" fill="none" stroke="#B87333" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M 586.0 440.0 L 590 450 L 594.0 440.0 Z" fill="#B87333"/>
+<path d="M 1060 410 L 1060 450" fill="none" stroke="#B87333" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M 1056.0 440.0 L 1060 450 L 1064.0 440.0 Z" fill="#B87333"/>
+<path d="M 40 528 L 1200 528" fill="none" stroke="#123B4A" stroke-width="2" stroke-linejoin="round"/>
+<rect x="30" y="90" width="180" height="84" rx="9" ry="9" fill="#123B4A" stroke="#14B8A6" stroke-width="2"/>
+<text x="120" y="119.5" fill="#E8E3D9" font-size="12" text-anchor="middle" font-weight="bold">Tool call</text>
+<text x="120" y="135.7" fill="#E8E3D9" font-size="12" text-anchor="middle">shell command that names</text>
+<text x="120" y="151.9" fill="#E8E3D9" font-size="12" text-anchor="middle">a closed program or path</text>
+<rect x="280" y="90" width="230" height="84" rx="9" ry="9" fill="#123B4A" stroke="#14B8A6" stroke-width="2"/>
+<text x="395" y="119.5" fill="#E8E3D9" font-size="12" text-anchor="middle" font-weight="bold">1  PreToolUse hook</text>
+<text x="395" y="135.7" fill="#E8E3D9" font-size="12" text-anchor="middle">reads the deployment config,</text>
+<text x="395" y="151.9" fill="#E8E3D9" font-size="12" text-anchor="middle">matches closed programs, paths</text>
+<rect x="590" y="90" width="230" height="84" rx="9" ry="9" fill="#123B4A" stroke="#14B8A6" stroke-width="2"/>
+<text x="705" y="127.6" fill="#E8E3D9" font-size="12" text-anchor="middle" font-weight="bold">2  Permission rules</text>
+<text x="705" y="143.8" fill="#E8E3D9" font-size="12" text-anchor="middle">deny, then ask, then allow</text>
+<rect x="900" y="90" width="300" height="84" rx="9" ry="9" fill="#14B8A6" stroke="#14B8A6" stroke-width="2"/>
+<text x="1050" y="127.6" fill="#0F172A" font-size="12" text-anchor="middle" font-weight="bold">3  Command runs in the sandbox</text>
+<text x="1050" y="143.8" fill="#0F172A" font-size="12" text-anchor="middle">optional, OS level; the runner is excluded</text>
+<rect x="30" y="270" width="200" height="140" rx="9" ry="9" fill="#0F172A" stroke="#14B8A6" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="42" y="319.4" fill="#E8E3D9" font-size="12" text-anchor="start" font-weight="bold">File tools</text>
+<text x="42" y="335.6" fill="#E8E3D9" font-size="12" text-anchor="start">Only step 2 applies:</text>
+<text x="42" y="351.8" fill="#E8E3D9" font-size="12" text-anchor="start">the hook checks shell calls,</text>
+<text x="42" y="368.0" fill="#E8E3D9" font-size="12" text-anchor="start">the sandbox shell commands</text>
+<rect x="250" y="270" width="220" height="140" rx="9" ry="9" fill="#0F172A" stroke="#B87333" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="262" y="287.0" fill="#E8E3D9" font-size="12" text-anchor="start" font-weight="bold">Denied by the hook</text>
+<text x="262" y="303.2" fill="#E8E3D9" font-size="12" text-anchor="start">Reason names the rule, never</text>
+<text x="262" y="319.4" fill="#E8E3D9" font-size="12" text-anchor="start">the command. Unreadable input or</text>
+<text x="262" y="335.6" fill="#E8E3D9" font-size="12" text-anchor="start">config: a denial. Another caught</text>
+<text x="262" y="351.8" fill="#E8E3D9" font-size="12" text-anchor="start">error: exit code 2, which blocks.</text>
+<text x="262" y="368.0" fill="#E8E3D9" font-size="12" text-anchor="start">Any other failure blocks only</text>
+<text x="262" y="384.2" fill="#E8E3D9" font-size="12" text-anchor="start">with onFailure: block</text>
+<text x="262" y="400.4" fill="#E8E3D9" font-size="12" text-anchor="start">(v2.1.295 or later)</text>
+<rect x="490" y="270" width="200" height="140" rx="9" ry="9" fill="#0F172A" stroke="#B87333" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="502" y="319.4" fill="#E8E3D9" font-size="12" text-anchor="start" font-weight="bold">Denied by a deny rule</text>
+<text x="502" y="335.6" fill="#E8E3D9" font-size="12" text-anchor="start">Holds whatever the hook</text>
+<text x="502" y="351.8" fill="#E8E3D9" font-size="12" text-anchor="start">returned, unless a mod</text>
+<text x="502" y="368.0" fill="#E8E3D9" font-size="12" text-anchor="start">approves (section 6)</text>
+<rect x="705" y="270" width="190" height="140" rx="9" ry="9" fill="#0F172A" stroke="#14B8A6" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="717" y="319.4" fill="#E8E3D9" font-size="12" text-anchor="start" font-weight="bold">Ask rule</text>
+<text x="717" y="335.6" fill="#E8E3D9" font-size="12" text-anchor="start">The user approves or</text>
+<text x="717" y="351.8" fill="#E8E3D9" font-size="12" text-anchor="start">refuses: not a denial.</text>
+<text x="717" y="368.0" fill="#E8E3D9" font-size="12" text-anchor="start">Prompts in every mode</text>
+<rect x="915" y="270" width="290" height="140" rx="9" ry="9" fill="#0F172A" stroke="#B87333" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="927" y="295.1" fill="#E8E3D9" font-size="12" text-anchor="start" font-weight="bold">Reads of listed paths fail</text>
+<text x="927" y="311.3" fill="#E8E3D9" font-size="12" text-anchor="start">The command still runs. Paths on the</text>
+<text x="927" y="327.5" fill="#E8E3D9" font-size="12" text-anchor="start">sandbox list are unreadable, whatever</text>
+<text x="927" y="343.7" fill="#E8E3D9" font-size="12" text-anchor="start">the command text: also record file</text>
+<text x="927" y="359.9" fill="#E8E3D9" font-size="12" text-anchor="start">types. Sandboxed commands may not</text>
+<text x="927" y="376.1" fill="#E8E3D9" font-size="12" text-anchor="start">write to the results directory</text>
+<text x="927" y="392.3" fill="#E8E3D9" font-size="12" text-anchor="start">or to .venv in the workspace</text>
+<rect x="250" y="450" width="955" height="56" rx="9" ry="9" fill="#123B4A" stroke="#14B8A6" stroke-width="2"/>
+<text x="727.5" y="473.6" fill="#E8E3D9" font-size="12" text-anchor="middle" font-weight="bold">The assistant receives the denial or the failed read</text>
+<text x="727.5" y="489.8" fill="#E8E3D9" font-size="12" text-anchor="middle">Its instructions say: report to the user, do not work around it. That part is an instruction, not an enforcement.</text>
+<text x="550" y="122" fill="#E8E3D9" font-size="12" text-anchor="middle">no decision</text>
+<text x="860" y="122" fill="#E8E3D9" font-size="12" text-anchor="middle">allowed</text>
+<text x="405" y="228" fill="#B87333" font-size="12" text-anchor="start">rule matches or no local config</text>
+<text x="630" y="228" fill="#B87333" font-size="12" text-anchor="end">deny</text>
+<text x="790" y="228" fill="#14B8A6" font-size="12" text-anchor="start">ask</text>
+<text x="1060" y="228" fill="#B87333" font-size="12" text-anchor="start">path on the list</text>
+<text x="40" y="550" fill="#A9A395" font-size="12" text-anchor="start">Per the Claude Code documentation: PreToolUse hooks run before the permission prompt; deny and ask rules are evaluated whatever a hook returns.</text>
+<text x="40" y="568" fill="#A9A395" font-size="12" text-anchor="start">The hook, the rules and the sandbox list come from one deployment config: a path missing there is missing from all three.</text>
+</svg>

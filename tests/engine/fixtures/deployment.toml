@@ -1,0 +1,79 @@
+# Synthetic deployment config with every section; all names are made up.
+
+[databases]
+raw = "example_raw"
+analytic = "example_analytic"
+
+[compose]
+project = "example"
+service = "db"
+container = "example-db"
+
+[workspace]
+results = "results"
+intermediate = "intermediate"
+env_prefix = "EXAMPLE"
+
+[masking]
+min_n = 12
+
+[[masking.date_like_codes]]
+column = "procedure_code"
+shape = "NN.NN.NNNN"
+
+[closed]
+file_patterns = ["*.xlsx", "dump_*.sql"]
+secret_files = [".secret", "*.secret"]
+shell_programs = ["dbclient", "containerctl"]
+
+[hook]
+enabled = true
+interpreter = "python3.12"
+require_subagent_model = ["*", "reviewer"]
+
+[sandbox]
+enabled = true
+required = true
+
+[scan]
+id_fields = ["record_no", "number_*"]
+min_digits = 5
+password_words = ["PASSPHRASE", "PIN_CODE"]
+placeholder_words = ["fill_in", "to_be_set"]
+detectors = ["pesel"]
+
+[[scan.pattern]]
+name = "ledger-number"
+regex = "[0-9]{4}/[0-9]{2,6}"
+
+[[scan.pattern]]
+name = "card2"
+regex = '(?i)card-[a-z]{3}\d+'
+
+[credentials]
+roles = ["load", "reader"]
+
+[rules]
+runner_module = "example_pipeline.run"
+allowed_modules = ["example_report"]
+
+[evals]
+guard_skill = "example-guard"
+report_skill = "example-report"
+comments_command = "poetry run python -m example_report comments"
+
+[machine]
+vault_open = "scripts/vault-open.sh"
+
+[[machine.programs]]
+name = "cryptsetup"
+source = "scripts/vault-open.sh"
+
+[[machine.programs]]
+name = "curl"
+source = "scripts/fetch.sh"
+required = false
+
+[export]
+forbidden_terms = ["Example Clinic", "EXC"]
+refuse_paths = ["docs/vault.md", "notes/"]

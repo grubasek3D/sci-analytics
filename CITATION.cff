@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "sci-analytics"
+abstract: "Aggregate-only gate, permission rules, hook and denial probe for an AI assistant next to record-level data."
+authors:
+  - family-names: "Dwornikowski"
+    given-names: "Maksymilian"
+version: "0.1.0"
+license: "Apache-2.0"
+repository-code: "https://github.com/grubasek3D/sci-analytics"
+keywords:
+  - "statistical disclosure control"
+  - "AI coding assistant"
+  - "health data"
+  - "small cell suppression"

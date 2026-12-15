@@ -1,0 +1,11 @@
+# Synthetic local deployment config; all paths are made up.
+
+[vault]
+mount = "/srv/example-vault"
+file = "/srv/example-vault.img"
+device = "example-vault"
+dumps = "dumps"
+db_files = "db"
+
+[closed]
+extra_paths = ["/srv/example-old-data", "/srv/example-other/raw"]

@@ -1,0 +1,18 @@
+# Values of one machine. Copy to deployment.local.toml, which stays outside git.
+# All paths below are examples.
+
+[vault]
+# Directory where the open vault is mounted.
+mount = "/srv/example-vault"
+# Encrypted vault file.
+file = "/srv/example-vault.img"
+# Device name in /dev/mapper after the vault is opened.
+device = "example-vault"
+# Vault subdirectory with dumps.
+dumps = "dumps"
+# Vault subdirectory with database files.
+db_files = "db"
+
+[closed]
+# Further absolute paths closed to the assistant.
+extra_paths = ["/srv/example-old-data"]
